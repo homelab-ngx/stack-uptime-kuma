@@ -15,34 +15,36 @@ nixpkgs and keeps its data in SQLite.
 4. Under Settings, Reverse Proxy, set Trust Proxy to Yes, so it logs the
    addresses of the people who sign in rather than the host's.
 
-To move an existing install, stop the stack and copy its `data/` folder into
-`/var/lib/private/uptime-kuma` in the stack, then start it.
-
 ## What it can check
 
 The stack reaches the internet. Other stacks and the devices on your
-network are closed to it until you open them:
+network are closed to it until you open them, and neither needs a new
+commit or a restart:
 
 - **Another stack:** link the two, with
   `homelab stacks link add uptime-kuma <stack>` or Other stacks on the
   stack's Access page. The linked stack then answers at its installed name,
-  such as `http://immich:2283`, on the ports its firewall opens.
-- **A device on your network:** add the address and port with
+  such as `http://immich:2283`, on the ports its firewall opens. Ping works
+  too.
+- **A device on your network:** open its address and port with
   `homelab stacks egress add uptime-kuma <address> <port>/tcp` or Added
-  egress on the stack's Access page.
-
-Neither needs a new commit or a restart. Ping monitors need the same opening
-as any other check.
+  egress on the stack's Access page. This opens TCP and UDP ports only, so
+  a ping monitor cannot reach the device; use a TCP port or HTTP monitor.
 
 ## Backup and restore
 
-A backup run first starts `uptime-kuma-dump.service`, which copies the
-database with SQLite's backup command to `/var/backup/uptime-kuma/kuma.db`.
-The copy is what a backup should hold; the live `kuma.db` is left out.
+The database is backed up as a copy, `kuma.db` in `/var/backup/uptime-kuma`,
+made with SQLite's backup command while Uptime Kuma runs. The live database
+is left out, since a file copy of it can catch a write halfway.
 
-To restore, stop `uptime-kuma.service`, put the backed-up `kuma.db` in
-`/var/lib/private/uptime-kuma`, delete `kuma.db-wal` and `kuma.db-shm` there
-if they exist, and start the service.
+To restore, or to move an existing install in:
+
+1. Stop `uptime-kuma.service` on the stack's page.
+2. In `/var/lib/private/uptime-kuma` in the stack, delete `kuma.db`,
+   `kuma.db-wal` and `kuma.db-shm`, and put the saved `kuma.db` there with
+   the owner of that folder. From an existing install, copy its whole
+   `data/` folder there instead.
+3. Start the service.
 
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
