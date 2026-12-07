@@ -1,9 +1,12 @@
 {
-  "version": 13,
+  "$schema": "https://homelab-ngx.com/schema/stack-1.json",
+  "version": "1.0",
   "name": "uptime-kuma",
   "nixpkgs": "nixos-unstable",
-  "icon": "uptime-kuma",
-  "routes": [{ "host": "uptime", "port": 3001 }],
+  "services": [{ "unit": "uptime-kuma.service", "package": "config.services.uptime-kuma.package" }],
+  "grants": {
+    "routes": [{ "host": "uptime", "port": 3001 }]
+  },
   "backup": {
     "prepare": "uptime-kuma-dump.service",
     "folders": [
@@ -15,11 +18,5 @@
       }
     ]
   },
-  "health": {
-    "units": ["uptime-kuma.service"],
-    "http": { "port": 3001, "path": "/api/entry-page" }
-  },
-  "services": [
-    { "unit": "uptime-kuma.service", "icon": "uptime-kuma", "package": "config.services.uptime-kuma.package" }
-  ]
+  "health": { "http": { "port": 3001, "path": "/api/entry-page" } }
 }
