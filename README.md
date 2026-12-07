@@ -72,7 +72,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `uptime-kuma.service` is active.
 - Port 3001 answers at `/api/entry-page`.
 
-Manifest version 9, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 13, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
