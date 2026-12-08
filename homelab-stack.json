@@ -1,9 +1,18 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "uptime-kuma",
+  "description": "Uptime Kuma uptime monitor for websites, ports and hosts.",
   "nixpkgs": "nixos-unstable",
-  "services": [{ "unit": "uptime-kuma.service", "package": "config.services.uptime-kuma.package" }],
+  "services": [
+    {
+      "unit": "uptime-kuma.service",
+      "label": "Uptime Kuma",
+      "description": "Self-hosted monitoring tool for websites, ports and hosts.",
+      "upstream": "https://uptime.kuma.pet",
+      "package": "config.services.uptime-kuma.package"
+    }
+  ],
   "grants": {
     "routes": [{ "host": "uptime", "port": 3001 }]
   },
